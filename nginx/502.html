@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    body {
+      background: url('https://images.unsplash.com/photo-1533749047139-189de3cf06d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2439&q=80') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Arial', sans-serif;
+      color: white;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .jumbotron {
+      background: none;
+    }
+
+    h1, h5, h4 {
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    }
+
+    .btn-primary {
+      background-color: #007BFF;
+      border-color: #007BFF;
+      box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+    }
+  </style>
+  <title>Port Not Up Yet</title>
+</head>
+<body>
+<div class="container mt-5">
+  <div class="jumbotron">
+    <h1>Port <span class="port-number">XXXX</span> is not up yet</h1>
+    <h3 id="port-wait" class="mb-3" style="color:#FFD700;font-weight:bold;">Waiting for port: <span class="port-number">XXXX</span></h3>
+    <h5>NOTE: This is not necessarily an error</h5>
+    <h4 style="color:#FF6347">Check your container logs for the following:</h4>
+    <ul class="lead">
+      <li>Ensure that the applications have completed syncing to /workspace.</li>
+      <li>Ensure that there are no errors.</li>
+      <li>Ensure that the logs say <strong>Container is READY!</strong></li>
+    </ul>
+    <h4>If the container is READY</h4>
+    <ul class="lead">
+      <li>Check your application logs (refer to the README for more information).</li>
+    </ul>
+    <button class="btn btn-primary" onclick="location.reload()">Refresh</button>
+    <p id="reload-msg" class="mt-3 text-light" style="opacity:0.8;font-size:1rem;">This page will automatically reload in <span id="reload-timer">15</span> seconds.</p>
+  </div>
+</div>
+<script>
+  // Set port dynamically
+  (function() {
+    var port = window.location.port;
+    var hostname = window.location.hostname;
+    
+    // Check if hostname contains a port number (e.g., 6i48iz5irb17u4-3030.proxy.runpod.net)
+    var portMatch = hostname.match(/-(\d+)\./);
+    if (portMatch) {
+      port = portMatch[1];
+    } else if (!port) {
+      port = window.location.protocol === 'https:' ? '443' : '80';
+    }
+    
+    // Replace all instances of 'XXXX' with the port number
+    document.querySelectorAll('.port-number').forEach(function(element) {
+      element.textContent = port;
+    });
+
+  })();
+  var seconds = 15;
+  var timerSpan = document.getElementById('reload-timer');
+  var interval = setInterval(function() {
+    seconds--;
+    if (timerSpan) timerSpan.textContent = seconds;
+    if (seconds <= 0) {
+      clearInterval(interval);
+      location.reload();
+    }
+  }, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# Example symlinks.yaml
+#
+# This file is used by the pre_start.sh script to create symlinks at container startup.
+# Add entries here to link files or directories from a source to a destination.
+#
+# - source: /path/to/original/file
+#   destination: /path/to/symlink
+
+# DOCKER CONTAINER ---------------------------------------------------------------------------------------------
+
+# A1111 --------------------------------------------------------------------------------------------------------
+# - source: /workspace/configs/a1111/config.json
+#   destination: /workspace/apps/stable-diffusion-webui/config.json
+
+# - source: /workspace/configs/a1111/ui-config.json
+#   destination: /workspace/apps/stable-diffusion-webui/ui-config.json
+
+# - source: /workspace/configs/a1111/styles.csv
+#   destination: /workspace/apps/stable-diffusion-webui/styles.csv
+
+# - source: /workspace/configs/a1111/webui-user.sh
+#   destination: /workspace/apps/stable-diffusion-webui/webui-user.sh
+
+# - source: /workspace/configs/a1111/notification.mp3
+#   destination: /workspace/apps/stable-diffusion-webui/notification.mp3
+
+# - source: /workspace/__OUTPUTS__/kohya_ss
+#   destination: /workspace/apps/stable-diffusion-webui/models/Lora/__TRAINING__
+
+# KOHYA_SS -----------------------------------------------------------------------------------------------------
+# - source: /workspace/configs/kohya_ss/.env
+#   destination: /workspace/apps/kohya_ss/.env
+
+# - source: /workspace/configs/kohya_ss/gui.sh
+#   destination: /workspace/apps/kohya_ss/gui.sh
+
+# KOHYA_SS PRESETS ---------------------------------------------------------------------------------------------
+# - source: "/workspace/configs/kohya_ss/presets/lora/vDefault - Lora - 1024x1024.json"
+#   destination: "/workspace/apps/kohya_ss/presets/lora/vDefault - Lora - 1024x1024.json"
+
+# COMFYUI ------------------------------------------------------------------------------------------------------
+- source: /workspace/apps/comfyui/inputs
+  destination: /workspace/__INPUTS__/comfyui
+
+- source: /workspace/apps/comfyui/outputs
+  destination: /workspace/__OUTPUTS__/comfyui
+# INVOKEAI ----------------------------------------------------------------------------------------------------
+
+# RISA ---------------------------------------------------------------------------------------------------------
+
+# WEBDAV ------------------------------------------------------------------------------------------------------
+
+# HUB ----------------------------------------------------------------------------------------------------------
+- source: /workspace/hub/models/SDXL/checkpoints/
+  destination: /workspace/apps/stable-diffusion-webui/models/Stable-diffusion/
+
+- source: /workspace/hub/models/SDXL/loras/
+  destination: /workspace/apps/stable-diffusion-webui/models/Lora/
+
+- source: /workspace/hub/models/SDXL/embeddings/
+  destination: /workspace/apps/stable-diffusion-webui/embeddings
+
+- source: /workspace/hub/models/ESRGAN
+  destination: /workspace/apps/stable-diffusion-webui/models/ESRGAN

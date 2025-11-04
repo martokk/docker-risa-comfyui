@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  docker-comfyui:
+    image: martokk/docker-comfyui:latest
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - /workspace:/workspace
+    ports:
+      - "3020:3021"
+      - "9999:9999"
+    environment:
+      JUPYTER_PASSWORD: "Jup1t3R!"
+      START_COMFYUI: "1"
+      START_JUPYTER: "1"
+      START_WEBDAV: "1"
+    restart: unless-stopped
